@@ -17,11 +17,12 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-  adminer:
-    image: adminer
-    restart: always
-    ports:
-      - 8080:8080
+
+  #adminer:
+  #  image: adminer
+  #  restart: always
+  #  ports:
+  #    - 8080:8080
 
   #backend:
   #  container_name: backend_container

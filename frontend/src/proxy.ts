@@ -3,9 +3,11 @@ import { NextRequest, NextResponse } from "next/server";
 export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
 
+  const isDev = process.env.NODE_ENV === "development";
+
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' https://accounts.google.com https://apis.google.com`,
+    `script-src 'self' 'nonce-${nonce}' ${isDev ? "'unsafe-eval'" : ""} https://accounts.google.com https://apis.google.com`,
     `style-src 'self' 'unsafe-inline'`,
     "img-src 'self' data: blob: https://lh3.googleusercontent.com https://github.com",
     "font-src 'self' data:",

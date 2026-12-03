@@ -9,7 +9,7 @@ const axiosInstance = axios.create({
     "Content-Type": "application/json", // Default header for JSON
   },
 });
-console.log("NODE_ENV:", process.env.NODE_ENV);
+//console.log("NODE_ENV:", process.env.NODE_ENV);
 //console.log("API Base URL:", process.env.NEXT_PUBLIC_API_BASE_URL);
 
 // Add a request interceptor to add the access token to all requests
