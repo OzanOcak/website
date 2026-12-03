@@ -2,7 +2,7 @@
 title: "ASP.NET Core Web API: A Practical Developer Guide"
 slug: aspnet-core-web-api-practical-developer-guide
 description: Explore ASP.NET Core Web API development through layered architecture, C# fundamentals, dependency injection, Entity Framework Core, DTOs, JWT authentication, authorization, middleware, and database integration.
-imageUrl: /images/aspnet-core.webp
+imageUrl: /images/3.webp
 author: O. Ocak
 date: 03.12.2026
 tags:
