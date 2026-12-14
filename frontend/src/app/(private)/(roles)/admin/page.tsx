@@ -10,17 +10,24 @@ import SearchBox from "@/components/custom/admin/searchBox";
 import { useGetVisitCounts } from "@/hooks/roles/visitcount/useGetVisitCounts";
 
 export default function AdminPage() {
-  const { userDeleted, setUserDeleted } = useStore();
+  const isBootstrapped = useStore((s) => s.isBootstrapped);
+  const role = useStore((s) => s.role);
+  const userDeleted = useStore((s) => s.userDeleted);
+  const setUserDeleted = useStore((s) => s.setUserDeleted);
+
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(3);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchCriteria, setSearchCriteria] = useState("name");
 
+  const canLoad = isBootstrapped && role === "admin";
+
   const { data, isLoading, isError, refetch } = useAdmin(
     page,
     limit,
     searchQuery,
-    searchCriteria
+    searchCriteria,
+    canLoad,
   );
 
   const { data: count } = useGetVisitCounts();
@@ -51,8 +58,21 @@ export default function AdminPage() {
     setPage((prev) => Math.max(prev - 1, 1));
   };
 
+  console.log("state:", {
+    isBootstrapped,
+    role,
+    isLoading,
+    isError,
+    hasData: !!data,
+  });
+
+  if (!isBootstrapped) return <Pending />;
   if (isLoading) return <Pending />;
   if (isError) return <Erroring />;
+
+  if (role !== "admin") {
+    return <div className="p-4">Not admin. Role = {JSON.stringify(role)}</div>;
+  }
 
   return (
     <Layout>

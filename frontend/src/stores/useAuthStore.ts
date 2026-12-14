@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { createJSONStorage, devtools, persist } from "zustand/middleware";
+import { devtools } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 import { subscribeWithSelector } from "zustand/middleware";
 //import { createUserSlice, UserSlice } from "./user-slice";
@@ -12,21 +12,19 @@ export type Store = AuthSlice & ClientSlice & UserSlice;
 // Store creation
 export const useStore = create<Store>()(
   devtools(
-    persist(
-      subscribeWithSelector(
-        immer((set) => ({
-          ...createUserSlice(set),
-          ...createAuthSlice(set),
-          ...createClientSlice(set),
-        }))
-      ),
-      {
-        name: "store",
-        storage: createJSONStorage(() => localStorage), // sessionStorage, AsyncStorage, IndexedDB
-      }
-    )
-  )
+    subscribeWithSelector(
+      immer((set) => ({
+        ...createUserSlice(set),
+        ...createAuthSlice(set),
+        ...createClientSlice(set),
+      })),
+    ),
+  ),
 );
+
+if (typeof window !== "undefined") {
+  (globalThis as Record<string, unknown>).useStore = useStore;
+}
 
 /*
 ZUSTAND

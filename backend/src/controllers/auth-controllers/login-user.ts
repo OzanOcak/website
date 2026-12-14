@@ -38,7 +38,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       process.env.ACCESS_JWT_SECRET!,
       {
         expiresIn: "15m", // Short expiration for access token
-      }
+      },
     );
 
     const refreshToken = jwt.sign(
@@ -46,7 +46,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       process.env.REFRESH_JWT_SECRET!,
       {
         expiresIn: "5d", // Longer expiration for refresh token
-      }
+      },
     );
 
     // Store the refresh token in the tokens table

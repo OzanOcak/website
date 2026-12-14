@@ -7,6 +7,8 @@ import SiteConfig from "@/config/site";
 import { QueryClient } from "@tanstack/react-query";
 import { Providers } from "../components/custom/providers";
 import { connection } from "next/server";
+import { cookies } from "next/headers";
+import { AuthBootstrap } from "@/components/custom/auth-bootstrap";
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -39,6 +41,8 @@ export default async function RootLayout({
   // nonce forwarded by middleware and apply it to generated inline scripts
   // and styles. This ensures the nonce matches the response's CSP header.
   await connection();
+  const cookieStore = await cookies();
+  const hasSession = cookieStore.get("refreshToken") !== undefined;
   return (
     <html
       lang="en"
@@ -52,6 +56,7 @@ export default async function RootLayout({
         )}
       >
         <Providers>
+          <AuthBootstrap hasSession={hasSession} />
           <div className="mb-4">
             <NavBar />
           </div>

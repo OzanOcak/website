@@ -8,7 +8,7 @@ dotenv.config(); // Load environment variables
 export const authenticate = (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): void => {
   const accessToken = extractAccessToken(req, res);
 
@@ -42,7 +42,7 @@ export const authenticate = (
       // console.log("Payload:", payload);
       // console.log("Authenticated user:", req.userId, "role:", req.role); // Log user info for debugging
       next();
-    }
+    },
   );
 };
 // When you encode a number in a JWT, it is treated as a string when decoded

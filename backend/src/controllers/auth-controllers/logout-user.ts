@@ -2,31 +2,50 @@ import { Request, Response } from "express";
 import { db } from "../../db/db-conn";
 import { tokens } from "../../db/schema";
 import { eq } from "drizzle-orm";
+import jwt from "jsonwebtoken";
 
 export const logout = async (req: Request, res: Response) => {
-  const refreshTokenId = req.headers["refresh-token-id"] as string; // Get refreshTokenId from headers
+  const refreshToken = req.cookies.refreshToken;
 
-  if (!refreshTokenId) {
-    res.status(400).json({ message: "Refresh token ID is required" });
+  if (!refreshToken) {
+    res.status(401).json({ message: "No refresh token" });
     return;
   }
 
   try {
-    // Delete the refresh token from the database
-    const deleteResult = await db
-      .delete(tokens)
-      .where(eq(tokens.tokenId, refreshTokenId))
-      .execute();
+    const payload = jwt.verify(
+      refreshToken,
+      process.env.REFRESH_JWT_SECRET!,
+    ) as { id: number; role: string };
 
-    // Check if the refresh token was deleted
-    if (deleteResult.rowCount === 0) {
-      res.status(204).json({ message: "No token found to delete" });
+    const userId = payload.id;
+    if (typeof userId !== "number") {
+      res.status(400).json({ message: "Invalid payload" });
       return;
     }
 
-    res.clearCookie("refreshToken"); // Clear the refresh token cookie
+    await db.delete(tokens).where(eq(tokens.userId, userId)).execute();
+
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV !== "development",
+      sameSite: "strict",
+      path: "/",
+    });
+
     res.status(200).json({ message: "Logged out successfully" });
   } catch (error) {
+    if (error instanceof jwt.JsonWebTokenError) {
+      // Invalid/expired cookie — clear it anyway so the client isn't stuck
+      res.clearCookie("refreshToken", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV !== "development",
+        sameSite: "strict",
+        path: "/",
+      });
+      res.status(401).json({ message: "Invalid refresh token" });
+      return;
+    }
     console.error("Error during logout:", error);
     res.status(500).json({ message: "Error logging out" });
   }

@@ -26,6 +26,7 @@ const NavBar = () => {
 
   // const path = useStore((state) => state.lastPath);
   const accessToken = useStore((state) => state.accessToken);
+  const isBootstrapped = useStore((state) => state.isBootstrapped);
   // const role = useStore((state) => state.role);
 
   // This runs whenever page changes to some other page
@@ -83,8 +84,13 @@ const NavBar = () => {
           {navigationLinks}
           {
             <div className="">
-              {accessToken ? <ProfileMenu /> : null}
-              {accessToken ? null : <SignIn />}
+              {!isBootstrapped ? (
+                <div className=" bg-gray-200 dark:bg-gray-700 animate-pulse rounded" />
+              ) : accessToken ? (
+                <ProfileMenu />
+              ) : (
+                <SignIn />
+              )}
             </div>
           }
         </div>

@@ -1,27 +1,11 @@
-import { useStore } from "@/stores/useAuthStore";
 import axiosInstance from "@/utils/AxiosInterceptor";
 import { useMutation } from "@tanstack/react-query";
 
 const updateUserRole = async (
   userId: string,
-  newRole: string
+  newRole: string,
 ): Promise<void> => {
-  const { accessToken } = useStore.getState();
-  //const accessToken = localStorage.getItem("accessToken");
-
-  if (!accessToken) {
-    throw new Error("No access token found: profile");
-  }
-
-  await axiosInstance.patch(
-    `/admin/${userId}/role`,
-    { newRole },
-    {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    }
-  );
+  await axiosInstance.patch(`/admin/${userId}/role`, { newRole });
 };
 
 // Custom hook for deleting a user

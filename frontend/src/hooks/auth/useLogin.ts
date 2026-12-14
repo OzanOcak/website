@@ -13,50 +13,25 @@ type LoginData = {
 
 // Function to handle user login
 const loginUser = async (data: LoginData): Promise<void> => {
-  // Use axiosInstance to make the POST request
   const response = await axiosInstance.post("/login", data, {
-    withCredentials: true, // Allows credentials (cookies) to be sent
+    withCredentials: true,
   });
-  // console.log("Response headers:", response.headers);// Debugging: log the full response headers
 
-  // Check if the response status is not OK (2xx)
-  if (response.status !== 200) {
-    throw new Error(response.data.message || "Login failed");
-  }
-
-  // Access the Authorization header for the access token
-  const authorizationHeader =
+  const authHeader =
     response.headers["authorization"] || response.headers["Authorization"];
-  const accessToken = authorizationHeader?.split(" ")[1];
+  const accessToken = authHeader?.split(" ")[1];
+  if (!accessToken) throw new Error("Access token not received");
 
-  //console.log("Access token from login:", accessToken);
-  if (accessToken) {
-    // Decode the access token to get user information
-    const payload = jwtDecode(accessToken) as { id: string; role: string };
-    useStore.getState().setToken(accessToken);
-    useStore.getState().setId(Number(payload.id));
-    useStore.getState().setRole(payload.role); // Set the user role in Zustand store
-    useStore.getState().setEmail(data.email); // Set the username in Zustand store
-  } else {
-    throw new Error("Access token not received");
-  }
+  const payload = jwtDecode(accessToken) as { id: string; role: string };
+  useStore.getState().setToken(accessToken);
+  useStore.getState().setId(Number(payload.id));
+  useStore.getState().setRole(payload.role);
+  useStore.getState().setEmail(data.email);
 
-  // Get the refresh token ID from the request headers
   const refreshTokenId =
     response.headers["refresh-token-id"] ||
     response.headers["Refresh-Token-ID"];
-  if (refreshTokenId) {
-    // Store the refresh token ID in local storage
-    try {
-      useStore.getState().setRefreshTokenId(refreshTokenId);
-      //localStorage.setItem("refreshTokenId", refreshTokenId);
-      // console.log("Refresh token ID stored:", refreshTokenId);
-    } catch (error) {
-      console.error("Error storing refresh token ID:", error);
-    }
-  } else {
-    throw new Error("Refresh token ID not received");
-  }
+  if (refreshTokenId) useStore.getState().setRefreshTokenId(refreshTokenId);
 };
 
 // Custom hook for login

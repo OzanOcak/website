@@ -2,22 +2,31 @@ import { Store } from "./useAuthStore";
 
 export type AuthSlice = {
   accessToken: string;
-  refreshTokenId: string; // Add refreshTokenId
+  refreshTokenId: string;
+  isBootstrapped: boolean;
   setToken: (accessToken: string) => void;
   clearToken: () => void;
-  setRefreshTokenId: (refreshTokenId: string) => void; // Method to set refreshTokenId
+  setRefreshTokenId: (refreshTokenId: string) => void;
+  setBootstrapped: (v: boolean) => void;
 };
 
 // Auth slice creation
 export const createAuthSlice = (
-  set: (arg0: (state: Store) => void) => void // Ensure set accepts a function that updates Store
+  set: (arg0: (state: Store) => void) => void, // Ensure set accepts a function that updates Store
 ): AuthSlice => ({
   accessToken: "",
-  refreshTokenId: "", // Initialize refreshTokenId
+  refreshTokenId: "",
+  isBootstrapped: false,
   setToken: (accessToken: string) => {
     set((state) => {
       state.accessToken = accessToken;
       localStorage.setItem("loginTimestamp", `${Date.now()}`); // Update the timestamp on token set
+    });
+  },
+  setBootstrapped: (v) => {
+    // ← NEW
+    set((state) => {
+      state.isBootstrapped = v;
     });
   },
   clearToken: () => {
@@ -37,15 +46,16 @@ export const createAuthSlice = (
         state.likedBlogs[blogId] = false;
       });*/
       }
-
+      /*
       localStorage.removeItem("loginTimestamp"); // for session
       sessionStorage.removeItem("codeVerifier"); // for pkce
-      sessionStorage.removeItem("oauth_provider"); // google, facebook etc..
+      sessionStorage.removeItem("oauth_provider"); // google, 
+      */
     });
   },
   setRefreshTokenId: (refreshTokenId: string) => {
     set((state) => {
-      state.refreshTokenId = refreshTokenId; // Correctly typed state
+      state.refreshTokenId = refreshTokenId;
     });
   },
 });

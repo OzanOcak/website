@@ -6,23 +6,15 @@ import { useRouter } from "next/navigation";
 
 // Function to handle user logout
 const logoutUser = async (): Promise<void> => {
-  const refreshTokenId = useStore.getState().refreshTokenId;
+  // const refreshTokenId = useStore.getState().refreshTokenId;
   // we cant use function call cz it is not react function which returns jsx
   // const refreshTokenId = localStorage.getItem("refreshTokenId");
 
-  if (!refreshTokenId) return;
+  //  if (!refreshTokenId) return;
 
   // Attempt to log out
   try {
-    await axiosInstance.post(
-      "/logout",
-      {}, // Send an empty body
-      {
-        headers: {
-          "refresh-token-id": refreshTokenId, // Send refreshTokenId in a custom header
-        },
-      },
-    );
+    await axiosInstance.post("/logout");
   } catch (error) {
     console.error("Logout failed:", error);
   }
@@ -39,9 +31,9 @@ export const useLogout = () => {
     mutationKey: ["logout"],
     onSettled: () => {
       clearToken(); // reset Zustand in-memory
-      useStore.persist.clearStorage(); // wipe persisted Zustand
       queryClient.removeQueries({ queryKey: ["user"] }); // drop cached profile
-      localStorage.removeItem("store"); // legacy cleanup
+      sessionStorage.removeItem("codeVerifier"); // moved from clearToken
+      sessionStorage.removeItem("oauth_provider"); // moved from clearToken
       router.push("/login"); // redirect
     },
     onError: (error: Error) => {
