@@ -25,6 +25,14 @@ const nextConfig: NextConfig = {
     },
   },
 
+  async rewrites() {
+    const apiBase =
+      process.env.NODE_ENV === "development"
+        ? "http://localhost:3000/api"
+        : "https://api.oocak.com/api";
+    return [{ source: "/api/:path*", destination: `${apiBase}/:path*` }];
+  },
+
   async headers() {
     return [
       {
