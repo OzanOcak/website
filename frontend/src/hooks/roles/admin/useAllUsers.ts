@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 
 const fetchAllUsers = async () => {
   const response = await axiosInstance.get("/editor");
-  console.log("All Users:", response.data.users);
+  //console.log("All Users:", response.data.users);
   return response.data;
 };
 

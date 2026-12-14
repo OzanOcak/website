@@ -10,7 +10,7 @@ export const useIncreaseVisitCount = () => {
   return useMutation({
     mutationFn: increaseCount,
     onSuccess: () => {
-      console.log("count is increase");
+      // console.log("count is increase");
     },
     onError: (error) => {
       console.error("Error increasing count:", error);

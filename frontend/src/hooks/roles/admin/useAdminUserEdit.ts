@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 const fetchUserById = async (userId: string) => {
   const response = await axiosInstance.get(`/admin/users/${userId}`);
 
-  console.log("Fetched User:", response.data.user);
+  //console.log("Fetched User:", response.data.user);
   return response.data.user; // Return the user data
 };
 export const useAdminUserEdit = (userId: string) => {

@@ -27,7 +27,7 @@ export default function Home() {
       if (!visited) {
         try {
           await increaseVisitCount();
-          console.log("Visit tracked successfully");
+          // console.log("Visit tracked successfully");
           setVisited(true);
         } catch (error) {
           console.error("Error tracking visit:", error);

@@ -58,13 +58,7 @@ export default function AdminPage() {
     setPage((prev) => Math.max(prev - 1, 1));
   };
 
-  console.log("state:", {
-    isBootstrapped,
-    role,
-    isLoading,
-    isError,
-    hasData: !!data,
-  });
+  // console.log("state:", { isBootstrapped, role, isLoading, isError, hasData: !!data });
 
   if (!isBootstrapped) return <Pending />;
   if (isLoading) return <Pending />;

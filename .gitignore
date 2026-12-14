@@ -56,3 +56,6 @@ db-data/
 postgres-data/
 *.sqlite
 *.db
+
+
+frontend/src/content-dev/
