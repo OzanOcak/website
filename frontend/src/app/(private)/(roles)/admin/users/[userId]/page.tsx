@@ -2,7 +2,7 @@
 import { useStore } from "@/stores/useAuthStore";
 import { redirect } from "next/navigation";
 import { Pending } from "@/components/custom/isPending";
-import AdminEditContent from "@/components/custom/admin/AdminEditContent";
+import AdminEditContent from "@/components/custom/admin/adminEditContent";
 
 export default function AdminEditPage() {
   const isBootstrapped = useStore((s) => s.isBootstrapped);
