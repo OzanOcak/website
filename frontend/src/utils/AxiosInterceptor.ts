@@ -15,9 +15,6 @@ axiosInstance.interceptors.request.use(
     if (accessToken) {
       config.headers["Authorization"] = `Bearer ${accessToken}`;
     }
-    console.log(
-      `[REQ] ${config.method?.toUpperCase()} ${config.url} — token: ${accessToken ? "attached" : "NONE"}`,
-    );
     return config;
   },
   (error) => {

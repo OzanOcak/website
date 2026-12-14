@@ -4,9 +4,13 @@ import axiosInstance from "@/utils/AxiosInterceptor";
 import { useStore } from "@/stores/useAuthStore";
 import { jwtDecode } from "jwt-decode";
 
+let bootstrapStarted = false;
+
 export function useAuthBootstrap(hasSession: boolean) {
   useEffect(() => {
-    if (useStore.getState().isBootstrapped) return;
+    if (bootstrapStarted || useStore.getState().isBootstrapped) return;
+
+    bootstrapStarted = true;
 
     // Guest: no cookie on the request → skip /refresh entirely
     if (!hasSession) {

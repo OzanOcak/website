@@ -49,6 +49,12 @@ export const loginOauth = async (
 
     // Start a transaction
     await db.transaction(async (tx) => {
+      const baseUsername = (profile.name || profile.email.split("@")[0]).slice(
+        0,
+        40,
+      );
+      const username = `${baseUsername}_${Math.floor(Math.random() * 10000)}`;
+
       // 6. Check if the user already exists in your database
       let user = await tx
         .select()
@@ -61,16 +67,10 @@ export const loginOauth = async (
         const newUser = await tx
           .insert(users)
           .values({
-            username: profile.name || profile.email.split("@")[0],
+            username, // use generated username
             email: profile.email,
             password: "oauth_user_no_password", // No password for OAuth users
             role: "user",
-          })
-          .onConflictDoUpdate({
-            target: users.email, // Conflict target (unique constraint)
-            set: {
-              username: profile.name || profile.email.split("@")[0], // Update this field on conflict
-            },
           })
           .returning()
           .execute();
@@ -127,6 +127,9 @@ export const loginOauth = async (
       );
 
       // Store the refresh token in the tokens table
+      await tx.delete(tokens).where(eq(tokens.userId, user[0].id)).execute();
+
+      // Store the refresh token in the tokens table
       await tx.insert(tokens).values({
         userId: user[0].id,
         tokenId: refreshTokenId,
@@ -136,7 +139,7 @@ export const loginOauth = async (
       res.cookie("refreshToken", refreshToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV !== "development",
-        sameSite: process.env.NODE_ENV === "production" ? "strict" : "lax",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
         maxAge: 5 * 24 * 60 * 60 * 1000, // 5 days
         path: "/",
       });

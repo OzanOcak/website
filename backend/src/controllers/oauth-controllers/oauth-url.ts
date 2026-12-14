@@ -66,6 +66,7 @@ export const getGoogleOAuthUrl = async (req: Request, res: Response) => {
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       maxAge: 5 * 60 * 1000,
+      domain: ".oocak.com",
       path: "/",
     });
 

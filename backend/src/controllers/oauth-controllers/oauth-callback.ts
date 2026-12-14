@@ -32,6 +32,7 @@ export const oauthCallback: RequestHandler = async (
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
+      domain: ".oocak.com",
       path: "/",
     });
   };
@@ -120,6 +121,7 @@ export const oauthCallback: RequestHandler = async (
       secure: process.env.NODE_ENV === "production", // Only send over HTTPS
       sameSite: "strict", // Prevent CSRF attacks
       maxAge: 30000, // 30 seconds
+      domain: ".oocak.com",
       path: "/",
     });
 

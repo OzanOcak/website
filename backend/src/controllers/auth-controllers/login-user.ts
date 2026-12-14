@@ -60,7 +60,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       httpOnly: process.env.NODE_ENV !== "development",
       secure: process.env.NODE_ENV !== "development",
       maxAge: 7 * 24 * 60 * 60 * 1000,
-      sameSite: "strict",
+      sameSite: "none",
     });
 
     //console.log("Setting Refresh-Token-ID header:", refreshTokenId);
