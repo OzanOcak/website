@@ -22,8 +22,6 @@ published: true
 
 ---
 
-# 1. Understanding the React Native and Expo Ecosystem
-
 ## 1.1 What is React Native?
 
 React Native is a framework for building native mobile applications using JavaScript or TypeScript and React.

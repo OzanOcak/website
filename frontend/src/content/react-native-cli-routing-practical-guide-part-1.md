@@ -14,8 +14,6 @@ tags:
 published: true
 ---
 
-# Routing in React Native CLI, A Practical Guide (PART 1)
-
 Routing in a bare React Native CLI project works differently from routing on the web. There is no built-in router, file-based routing system, or browser URL bar. Instead, you compose **navigators** in code using [React Navigation](https://reactnavigation.org/), a widely used navigation library for React Native.
 
 This guide explains a practical navigation architecture for a React Native application: a root stack containing the main tabs, public authentication screens presented as modals, and a nested stack for sensitive authentication flows.

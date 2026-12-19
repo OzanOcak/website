@@ -12,8 +12,6 @@ tags:
 published: true
 ---
 
-# TanStack React Query Tutorial
-
 ## Introduction
 
 TanStack Query (formerly React Query) is a powerful data-fetching library for React applications. It provides hooks for managing server state, simplifying data fetching, caching, synchronization, and updating your UI efficiently.

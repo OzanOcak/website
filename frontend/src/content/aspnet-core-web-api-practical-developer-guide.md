@@ -20,8 +20,6 @@ A practical guide to the architecture, C# syntax, dependency injection, Entity F
 
 ---
 
-# 1. Project Architecture & Folder Structure
-
 ## 1.1 What is layered architecture?
 
 ASP.NET Core supports different architectural approaches. In our project, we use a **layered architecture**, also called N-tier architecture.

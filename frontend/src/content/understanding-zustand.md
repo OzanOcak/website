@@ -12,8 +12,6 @@ tags:
 published: true
 ---
 
-# Zustand Tutorial: Managing State in React Applications
-
 Zustand is a small, fast, and scalable state management solution for React applications. In this tutorial, we’ll explore how to set up Zustand in a sample application, covering essential topics such as store creation, state structure, actions, and more.
 
 You can find the source code of the sample code in [github repository](https://github.com/OzanOcak/shopping-ui-zustand)

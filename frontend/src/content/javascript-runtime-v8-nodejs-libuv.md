@@ -13,8 +13,6 @@ tags:
 published: true
 ---
 
-# How JavaScript Runtimes Work: V8, Browsers, Node.js, and libuv
-
 JavaScript is often described as a single-threaded language, but that description doesn't explain the entire system behind its execution.
 
 How does JavaScript interact with the operating system? How can Node.js handle multiple I/O operations without blocking its main JavaScript thread? And what role does V8 play in both browsers and Node.js?

@@ -12,8 +12,6 @@ tags:
 published: false
 ---
 
-# Introduction
-
 In modern web development, efficiently managing database interactions is crucial for building responsive applications. Drizzle, a powerful TypeScript ORM, provides developers with a robust toolkit for querying and observing database tables. One of its standout features is the ease of use in executing SQL queries, allowing for seamless data retrieval and manipulation.
 
 ## Drizzle-Kit Studio

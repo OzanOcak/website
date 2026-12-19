@@ -12,8 +12,6 @@ tags:
 published: true
 ---
 
-# Building a Secure and Scalable Architecture with Raspberry Pi, Cloudflare, and Vercel
-
 I built this authentication system to learn about JWT, MFA, and self-hosting. It was never meant to be production-ready — but it never crashed. So I open-sourced it.
 
 I’ll walk you through my architecture for hosting a full-stack application using a **Raspberry Pi**, **Cloudflare Tunnels**, and **Vercel**. I built this authentication system to learn about JWT, MFA, and self-hosting. It was never meant to be production-ready — but it never crashed. So I open-sourced it.This setup ensures security, scalability, and accessibility while keeping costs low. I’ll also explain why I switched from **Proxied** to **DNS only** in Cloudflare and how this decision improved performance.

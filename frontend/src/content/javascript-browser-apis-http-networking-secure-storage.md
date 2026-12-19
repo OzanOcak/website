@@ -17,8 +17,6 @@ tags:
 published: true
 ---
 
-# How JavaScript, Browser APIs, HTTP Networking, and Secure Storage Work
-
 When you write JavaScript in a web application, you can make HTTP requests, navigate between pages, read certain cookies, and interact with the browser. But JavaScript cannot directly access every part of the browser's internal implementation.
 
 Why?

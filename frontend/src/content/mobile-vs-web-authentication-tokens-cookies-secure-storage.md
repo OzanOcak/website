@@ -18,8 +18,6 @@ tags:
 published: true
 ---
 
-# Why Mobile Authentication Differs from Web Authentication: Tokens, Cookies, and Secure Storage
-
 Authentication is often implemented differently in web applications and native mobile applications, even when both clients communicate with the same backend.
 
 A web application may rely on an `HttpOnly` session cookie, while a React Native application may use short-lived access tokens and a refresh credential stored using platform-specific secure storage.

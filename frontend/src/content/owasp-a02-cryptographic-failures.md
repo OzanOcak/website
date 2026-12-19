@@ -18,8 +18,6 @@ tags:
 published: true
 ---
 
-# OWASP A02:2021 — Cryptographic Failures
-
 Cryptography is one of the foundations of application security. It protects passwords, authentication tokens, session data, and sensitive information exchanged between clients and servers.
 
 However, using a cryptographic library does not automatically make an application secure. Weak configuration, incorrect token validation, poor secret management, and inappropriate cryptographic design can undermine otherwise sound implementations.

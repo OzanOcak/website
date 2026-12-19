@@ -10,8 +10,6 @@ tags:
 published: true
 ---
 
-# Advanced Types
-
 TypeScript offers a robust type system that helps developers catch errors early and improve code quality. One of the powerful features of TypeScript is its advanced types, which include constructs like as const, tuples, generics, and built-in types. In this post, we’ll explore these concepts with code snippets for clarity.
 
 ## As Const

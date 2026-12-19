@@ -15,8 +15,6 @@ tags:
 published: true
 ---
 
-# Beyond the Biometric Prompt: Designing Mobile Authentication
-
 Adding Face ID to a React Native application initially sounds straightforward: display a biometric prompt, verify the user, and let them in.
 
 But the biometric prompt is only one part of the authentication process.

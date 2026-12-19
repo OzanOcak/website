@@ -14,8 +14,6 @@ tags:
 published: true
 ---
 
-# Why Use NGINX as a Reverse Proxy?
-
 ## What is a Reverse Proxy?
 
 A reverse proxy sits between clients (e.g., browsers) and your backend server (e.g., your Node.js/Express API). It forwards client requests to the backend and returns the backend’s response to the client.

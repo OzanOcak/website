@@ -14,8 +14,6 @@ tags:
 published: true
 ---
 
-# JavaScript Beyond the Browser with Node.js and React Native
-
 JavaScript is commonly associated with web browsers, but the language itself does not require a browser to execute. A JavaScript engine can be embedded inside a larger application, allowing JavaScript to run in different environments.
 
 Node.js brought JavaScript to server-side development by embedding Google's V8 engine in a runtime with system APIs. React Native took a different approach. It embedded a JavaScript engine inside a mobile application and connected JavaScript code to native iOS and Android functionality.
