@@ -59,8 +59,8 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     res.cookie("refreshToken", refreshToken, {
       httpOnly: process.env.NODE_ENV !== "development",
       secure: process.env.NODE_ENV !== "development",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-      sameSite: "none",
+      maxAge: 5 * 24 * 60 * 60 * 1000, // 5d
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     });
 
     //console.log("Setting Refresh-Token-ID header:", refreshTokenId);

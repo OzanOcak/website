@@ -84,7 +84,7 @@ export const getAccessToken = async (
       httpOnly: process.env.NODE_ENV !== "development",
       secure: process.env.NODE_ENV !== "development",
       maxAge: 5 * 24 * 60 * 60 * 1000,
-      sameSite: "none",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     });
 
     res.json({ message: "Tokens refreshed successfully" });
