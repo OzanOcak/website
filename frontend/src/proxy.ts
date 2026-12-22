@@ -38,8 +38,13 @@ export function proxy(request: NextRequest) {
   response.headers.set("X-Content-Type-Options", "nosniff"); // in fact next.config overwrite this so not usefull
 
   // 3.  Force a Content-Type on the response
-  // This will apply to the page, but might also help if the proxy catches the redirection of authentication/authorizations.
-  response.headers.set("Content-Type", "text/html; charset=utf-8");
+
+  // Commented out: forcing text/html here broke dev auth — middleware runs on
+  // /api/* too, so /refresh responses got mislabeled and the interceptor lost
+  // the Authorization header. Next.js sets correct content types per route.
+  // response.headers.set("Content-Type", "text/html; charset=utf-8");
+
+  // response.headers.set("Content-Type", "text/html; charset=utf-8");
   return response;
 }
 
