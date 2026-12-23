@@ -1,5 +1,9 @@
 "use client";
+import { Erroring } from "@/components/custom/isError";
+import { Pending } from "@/components/custom/isPending";
 import Layout from "@/components/custom/layout";
+import { useUserName } from "@/hooks/roles/user/useProfile";
+import { useStore } from "@/stores/useAuthStore";
 import Link from "next/link";
 import { FaNewspaper, FaUserCircle, FaChevronRight } from "react-icons/fa";
 
@@ -36,6 +40,15 @@ const accentClasses = {
 } as const;
 
 export default function UserDashboardPage() {
+  const accessToken = useStore((state) => state.accessToken);
+  const { data: profile, isPending, isError, error } = useUserName();
+
+  if (isPending) return <Pending />;
+  if (isError) return <Erroring />;
+  if (!profile) return <div>No profile found, {error}</div>;
+
+  if (!accessToken) return null;
+
   return (
     <Layout>
       <div className="mt-8 w-full max-w-3xl mx-auto px-4">

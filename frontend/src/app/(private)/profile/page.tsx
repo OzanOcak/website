@@ -26,7 +26,7 @@ export default function ProfilePage() {
   const [showAlert, setShowAlert] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [actionType, setActionType] = useState<"update" | "delete" | null>(
-    null
+    null,
   );
   const [isEditing, setIsEditing] = useState(false); // State for editing mode
 
@@ -64,7 +64,7 @@ export default function ProfilePage() {
             queryClient.setQueryData(["user"], profile);
             console.error("Error updating username:", error);
           },
-        }
+        },
       );
     } else if (actionType === "delete" && profile?.id) {
       deleteMutation.mutate(profile.id, {
@@ -92,113 +92,109 @@ export default function ProfilePage() {
   if (isError) return <Erroring />;
   if (!profile) return <div>No profile found, {error}</div>;
 
+  if (!accessToken) return null;
+
   return (
     <Layout>
-      {accessToken ? (
-        <div className="bg-white dark:bg-gray-800 mt-8 w-full md:w-4/5 lg:w-3/5 mx-auto relative">
-          {/* Header */}
-          <div className="mb-6">
-            <h1 className="text-3xl font-bold text-center text-gray-800 dark:text-gray-200">
-              Profile
-            </h1>
+      <div className="bg-white dark:bg-gray-800 mt-8 w-full md:w-4/5 lg:w-3/5 mx-auto relative">
+        {/* Header */}
+        <div className="mb-6">
+          <h1 className="text-3xl font-bold text-center text-gray-800 dark:text-gray-200">
+            Profile
+          </h1>
+        </div>
+
+        {/* User Information Card */}
+        <div className="bg-white dark:bg-gray-800 shadow-md rounded-lg p-6 mb-4 flex flex-col md:flex-row">
+          <div className="w-full md:w-1/4 flex justify-center mb-4 md:mb-0">
+            <Avatar className="w-24 h-24 mb-8">
+              <AvatarImage
+                src={profile.profilePicture || picture}
+                className="w-full h-full object-cover"
+              />
+              <AvatarFallback className="w-16 h-16">
+                {/* Fallback if no image is available */}
+                <FaUser className="w-[60%] h-[60%] text-gray-400 dark:text-gray-500" />
+              </AvatarFallback>
+            </Avatar>
           </div>
-
-          {/* User Information Card */}
-          <div className="bg-white dark:bg-gray-800 shadow-md rounded-lg p-6 mb-4 flex flex-col md:flex-row">
-            <div className="w-full md:w-1/4 flex justify-center mb-4 md:mb-0">
-              <Avatar className="w-24 h-24 mb-8">
-                <AvatarImage
-                  src={profile.profilePicture || picture}
-                  className="w-full h-full object-cover"
-                />
-                <AvatarFallback className="w-16 h-16">
-                  {/* Fallback if no image is available */}
-                  <FaUser className="w-[60%] h-[60%] text-gray-400 dark:text-gray-500" />
-                </AvatarFallback>
-              </Avatar>
+          <div className="w-full md:w-3/4 flex flex-col justify-center px-4">
+            {/* Username Section */}
+            <div className="flex justify-between text-lg mb-4">
+              <div className="font-bold dark:text-gray-200">
+                <p>Username:</p>
+              </div>
+              {isEditing ? (
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={newName}
+                    onChange={(e) => setNewName(e.target.value)}
+                    className="border border-gray-300 dark:border-gray-600 rounded-md p-1 text-sm dark:bg-gray-700 dark:text-gray-200 w-48 text-left"
+                  />
+                  <button
+                    onClick={handleUpdateUsername}
+                    className="text-sm text-blue-500 hover:text-blue-700"
+                  >
+                    Update
+                  </button>
+                  <button
+                    onClick={handleCancelEdit}
+                    className="text-sm text-red-500 hover:text-red-700"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <p className="dark:text-gray-200">{profile.username}</p>
+                </div>
+              )}
             </div>
-            <div className="w-full md:w-3/4 flex flex-col justify-center px-4">
-              {/* Username Section */}
-              <div className="flex justify-between text-lg mb-4">
-                <div className="font-bold dark:text-gray-200">
-                  <p>Username:</p>
-                </div>
-                {isEditing ? (
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="text"
-                      value={newName}
-                      onChange={(e) => setNewName(e.target.value)}
-                      className="border border-gray-300 dark:border-gray-600 rounded-md p-1 text-sm dark:bg-gray-700 dark:text-gray-200 w-48 text-left"
-                    />
-                    <button
-                      onClick={handleUpdateUsername}
-                      className="text-sm text-blue-500 hover:text-blue-700"
-                    >
-                      Update
-                    </button>
-                    <button
-                      onClick={handleCancelEdit}
-                      className="text-sm text-red-500 hover:text-red-700"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <p className="dark:text-gray-200">{profile.username}</p>
-                  </div>
-                )}
-              </div>
 
-              {/* Role Section */}
-              <div className="flex justify-between text-lg mb-4">
-                <div className="font-bold dark:text-gray-200">
-                  <p>Role:</p>
-                </div>
-                <div className="dark:text-gray-200">{profile.role}</div>
+            {/* Role Section */}
+            <div className="flex justify-between text-lg mb-4">
+              <div className="font-bold dark:text-gray-200">
+                <p>Role:</p>
               </div>
+              <div className="dark:text-gray-200">{profile.role}</div>
+            </div>
 
-              {/* Email Section */}
-              <div className="flex justify-between text-lg mb-4">
-                <div className="font-bold dark:text-gray-200">
-                  <p>Email:</p>
-                </div>
-                <div className="dark:text-gray-200">{profile.email}</div>
+            {/* Email Section */}
+            <div className="flex justify-between text-lg mb-4">
+              <div className="font-bold dark:text-gray-200">
+                <p>Email:</p>
               </div>
+              <div className="dark:text-gray-200">{profile.email}</div>
+            </div>
 
-              {/* Buttons in the same line */}
-              <div className="flex justify-between items-center mt-16">
-                <button
-                  onClick={() => setIsEditing(true)}
-                  className="text-blue-500 hover:text-blue-700 text-sm"
-                >
-                  Change Username
-                </button>
-                <button
-                  onClick={handleDeleteUser}
-                  className="text-red-500 hover:text-red-700 text-sm"
-                >
-                  Delete Account
-                </button>
-              </div>
+            {/* Buttons in the same line */}
+            <div className="flex justify-between items-center mt-16">
+              <button
+                onClick={() => setIsEditing(true)}
+                className="text-blue-500 hover:text-blue-700 text-sm"
+              >
+                Change Username
+              </button>
+              <button
+                onClick={handleDeleteUser}
+                className="text-red-500 hover:text-red-700 text-sm"
+              >
+                Delete Account
+              </button>
             </div>
           </div>
+        </div>
 
-          {/* Alert Dialog */}
-          <CustomAlertDialog
-            message={alertMessage}
-            onConfirm={handleConfirmAction}
-            onCancel={handleCancelAction}
-            isOpen={showAlert}
-            close={() => setShowAlert(false)}
-          />
-        </div>
-      ) : (
-        <div className="text-center mt-8 text-red-500 font-semibold">
-          Not authorized access
-        </div>
-      )}
+        {/* Alert Dialog */}
+        <CustomAlertDialog
+          message={alertMessage}
+          onConfirm={handleConfirmAction}
+          onCancel={handleCancelAction}
+          isOpen={showAlert}
+          close={() => setShowAlert(false)}
+        />
+      </div>
     </Layout>
   );
 }
