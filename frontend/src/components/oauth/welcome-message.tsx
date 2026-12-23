@@ -1,25 +1,28 @@
+"use client";
 import { useOauthLogin } from "@/hooks/oauth/useOathLogin";
-import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
 export const WelcomeMessage: React.FC<{ profileName: string }> = ({
   profileName,
 }) => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const router = useRouter();
 
   // Use the useOauthLogin hook
   const loginMutation = useOauthLogin(setErrorMessage);
+  const { mutate, isPending, isSuccess } = loginMutation;
 
   // Automatically trigger the mutation when profileName changes
   useEffect(() => {
-    if (profileName) {
-      setErrorMessage(null); // Clear any previous errors
-      loginMutation.mutate({ username: profileName });
-      router.push("/");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profileName]); // adding loginMutation makes max call
+    if (!profileName) return;
+    if (isPending || isSuccess) return;
+    setErrorMessage(null);
+    mutate(
+      { username: profileName },
+      {
+        onSuccess: () => {},
+      },
+    );
+  }, [profileName, isPending, isSuccess, mutate]);
 
   return (
     <>

@@ -31,8 +31,8 @@ export const oauthCallback: RequestHandler = async (
     res.clearCookie("oauth_state", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      domain: ".oocak.com",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      domain: process.env.NODE_ENV === "production" ? ".oocak.com" : undefined,
       path: "/",
     });
   };
@@ -119,9 +119,9 @@ export const oauthCallback: RequestHandler = async (
     res.cookie("accessToken", accessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production", // Only send over HTTPS
-      sameSite: "strict", // Prevent CSRF attacks
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax", // Prevent CSRF attacks
       maxAge: 30000, // 30 seconds
-      domain: ".oocak.com",
+      domain: process.env.NODE_ENV === "production" ? ".oocak.com" : undefined,
       path: "/",
     });
 

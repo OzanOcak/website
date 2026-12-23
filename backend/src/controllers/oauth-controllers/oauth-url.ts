@@ -66,9 +66,13 @@ export const getGoogleOAuthUrl = async (req: Request, res: Response) => {
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       maxAge: 5 * 60 * 1000,
-      domain: ".oocak.com",
+      domain: process.env.NODE_ENV === "production" ? ".oocak.com" : undefined,
       path: "/",
     });
+
+    // sameSite: "lax": Allows the browser to attach the cookie when Google redirects
+    // the user back to your callback URL via a top-level GET request, while blocking
+    // cross-site fetch/XHR requests.
 
     res.json({ url, state });
     //  next();

@@ -46,6 +46,7 @@ export const loginOauth = async (
       res.status(400).json({ success: false, message: "Invalid profile data" });
       return;
     }
+    delete memory[decoded.id]; // That stops memory growing forever
 
     // Start a transaction
     await db.transaction(async (tx) => {
