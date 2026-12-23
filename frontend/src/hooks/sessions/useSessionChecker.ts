@@ -23,7 +23,7 @@ const useSessionChecker = () => {
       // If loginTimestamp exists, check its validity
       if (loginTimestamp) {
         const timeDifference = currentTime - Number(loginTimestamp);
-        const expirationTime = 4 * 60 * 1000; // 30 minutes
+        const expirationTime = 30 * 60 * 1000; // 30 minutes
 
         // If the timestamp is older than the expiration time, clear the token and user data
         if (timeDifference > expirationTime) {

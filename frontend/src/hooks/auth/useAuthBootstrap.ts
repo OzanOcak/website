@@ -18,7 +18,7 @@ export function useAuthBootstrap(hasSession: boolean) {
       return;
     }
 
-    let cancelled = false;
+    // let cancelled = false;
 
     (async () => {
       try {
@@ -29,7 +29,7 @@ export function useAuthBootstrap(hasSession: boolean) {
             withCredentials: true,
           },
         );
-        if (cancelled) return;
+        //    if (cancelled) return;
 
         const authHeader =
           res.headers["authorization"] || res.headers["Authorization"];
@@ -51,14 +51,18 @@ export function useAuthBootstrap(hasSession: boolean) {
         useStore.getState().setRole(payload.role);
       } catch {
         // No valid cookie — guest. Nothing to do.
-        if (!cancelled) useStore.getState().clearToken();
+        useStore.getState().clearToken();
       } finally {
-        if (!cancelled) useStore.getState().setBootstrapped(true);
+        // Always mark bootstrap complete, even on failure.
+        // Without this, the nav stays on the skeleton forever in dev
+        // (React StrictMode double-invokes the effect; the old `cancelled`
+        // flag made the first run's response get discarded, and the second
+        // run returned early because bootstrapStarted was already true,
+        // so setBootstrapped(true) never ran).
+        useStore.getState().setBootstrapped(true);
       }
     })();
 
-    return () => {
-      cancelled = true;
-    };
+    //return () => {cancelled = true;};
   }, []);
 }
